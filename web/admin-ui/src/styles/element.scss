@@ -1,0 +1,144 @@
+@use './variables.scss' as *;
+
+/* Element Plus theme override via CSS variables */
+:root {
+  --el-color-primary: #{$color-primary};
+  --el-color-primary-light-3: #{$color-primary-light};
+  --el-color-primary-dark-2: #{$color-primary-dark};
+
+  --el-color-success: #{$color-success};
+  --el-color-warning: #{$color-warning};
+  --el-color-danger: #{$color-danger};
+  --el-color-info: #{$color-info};
+
+  --el-text-color-primary: #{$color-text-primary};
+  --el-text-color-regular: #{$color-text-secondary};
+  --el-text-color-placeholder: #{$color-text-tertiary};
+
+  --el-border-color-base: #{$color-border};
+  --el-border-color-light: #{$color-border-light};
+  --el-border-color-lighter: #{$color-border-light};
+
+  --el-bg-color: #{$color-bg-card};
+  --el-bg-color-page: #{$color-bg-content};
+  --el-bg-color-overlay: #{$color-bg-card};
+
+  --el-border-radius-base: #{$radius-md};
+  --el-border-radius-small: #{$radius-sm};
+  --el-border-radius-round: #{$radius-full};
+
+  --el-font-family: #{$font-family};
+  --el-font-size-base: #{$font-size-base};
+
+  --el-box-shadow-light: #{$shadow-md};
+  --el-box-shadow: #{$shadow-lg};
+
+  --el-menu-bg-color: #{$color-bg-sidebar};
+  --el-menu-text-color: #{$color-text-tertiary};
+  --el-menu-hover-color: #{$color-text-inverse};
+  --el-menu-active-color: #{$color-text-inverse};
+}
+
+/* Fine-tune component styles */
+.el-button {
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: all $transition-base;
+
+  &--primary {
+    background: $gradient-primary;
+    border: none;
+
+    &:hover {
+      opacity: 0.9;
+      background: $gradient-primary;
+    }
+  }
+}
+
+.el-card {
+  border: 1px solid $color-border-light;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+  transition: box-shadow $transition-base;
+
+  &:hover {
+    box-shadow: $shadow-md;
+  }
+}
+
+.el-table {
+  --el-table-border-color: #{$color-border-light};
+
+  th.el-table__cell {
+    background: $color-bg-content;
+    color: $color-text-secondary;
+    font-weight: 500;
+    font-size: $font-size-sm;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid $color-border;
+  }
+
+  .el-table__row {
+    transition: background $transition-fast;
+  }
+}
+
+.el-input__wrapper, .el-textarea__inner {
+  border-radius: $radius-md;
+  box-shadow: none;
+  border: 1px solid $color-border;
+  transition: all $transition-fast;
+
+  &:hover {
+    border-color: $color-text-tertiary;
+  }
+
+  &.is-focus {
+    border-color: $color-primary;
+    box-shadow: 0 0 0 3px rgba($color-primary, 0.1);
+  }
+}
+
+.el-select .el-input__wrapper {
+  border-radius: $radius-md;
+}
+
+.el-dialog {
+  border-radius: $radius-xl;
+  box-shadow: $shadow-xl;
+  border: none;
+  overflow: hidden;
+}
+
+.el-pagination {
+  .btn-prev, .btn-next, .el-pager li {
+    border-radius: $radius-sm;
+    transition: all $transition-fast;
+  }
+}
+
+.el-tag {
+  border-radius: $radius-full;
+  font-weight: 500;
+  padding: 0 12px;
+}
+
+.el-badge__content {
+  border: none;
+}
+
+.el-message-box {
+  border-radius: $radius-lg;
+}
+
+.el-radio__input.is-checked .el-radio__inner {
+  background: $color-primary;
+  border-color: $color-primary;
+}
+
+.el-checkbox__input.is-checked .el-checkbox__inner {
+  background: $color-primary;
+  border-color: $color-primary;
+}

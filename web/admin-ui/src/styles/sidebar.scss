@@ -1,0 +1,210 @@
+@use './variables.scss' as *;
+
+.sidebar-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: $sidebar-width;
+  background: $color-bg-sidebar;
+  z-index: 1000;
+  transition: width $transition-slow;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  .sidebar-logo {
+    height: $navbar-height;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 $spacing-md;
+    background: linear-gradient(135deg, rgba($color-primary, 0.2), rgba($color-primary-light, 0.1));
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    flex-shrink: 0;
+
+    img {
+      height: 32px;
+      transition: transform $transition-base;
+    }
+
+    .logo-text {
+      color: $color-text-inverse;
+      font-size: $font-size-lg;
+      font-weight: 700;
+      margin-left: $spacing-sm;
+      white-space: nowrap;
+      background: $gradient-primary;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  }
+
+  .el-menu {
+    border: none;
+    background: transparent;
+    padding: $spacing-sm;
+    flex: 1;
+    overflow-y: auto;
+
+    .el-menu-item {
+      height: 44px;
+      line-height: 44px;
+      margin-bottom: 2px;
+      border-radius: $radius-md;
+      color: $color-text-tertiary;
+      font-size: $font-size-base;
+      font-weight: 500;
+      transition: all $transition-fast;
+      position: relative;
+
+      .el-icon {
+        font-size: 18px;
+        margin-right: $spacing-sm;
+      }
+
+      svg {
+        margin-right: $spacing-sm;
+        width: 18px;
+        height: 18px;
+      }
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.06);
+        color: $color-text-inverse;
+      }
+
+      &.is-active {
+        background: rgba($color-primary, 0.15);
+        color: $color-text-inverse;
+        font-weight: 600;
+
+        &::before {
+          content: '';
+          position: absolute;
+          left: 0;
+          top: 50%;
+          transform: translateY(-50%);
+          width: 3px;
+          height: 20px;
+          background: $gradient-primary;
+          border-radius: 0 2px 2px 0;
+        }
+      }
+    }
+
+    .el-sub-menu {
+      .el-sub-menu__title {
+        height: 44px;
+        line-height: 44px;
+        padding: 0 $spacing-md !important;
+        border-radius: $radius-md;
+        color: $color-text-tertiary;
+        font-weight: 500;
+        transition: all $transition-fast;
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.06);
+          color: $color-text-inverse;
+        }
+
+        .el-sub-menu__icon-arrow {
+          color: $color-text-tertiary;
+        }
+      }
+
+      &.is-active > .el-sub-menu__title {
+        color: $color-text-inverse;
+      }
+
+      .el-menu {
+        padding-left: $spacing-sm;
+      }
+    }
+  }
+
+  .sidebar-footer {
+    padding: $spacing-md;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+
+      .user-avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: $radius-md;
+        background: $gradient-primary;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 600;
+        font-size: $font-size-sm;
+      }
+
+      .user-name {
+        color: $color-text-inverse;
+        font-size: $font-size-sm;
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+/* Collapsed state */
+.sidebar-collapsed {
+  .sidebar-container {
+    width: $sidebar-collapsed;
+
+    .logo-text,
+    .user-info .user-name {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .el-menu .el-menu-item {
+      justify-content: center;
+      padding: 0 !important;
+
+      span {
+        display: none;
+      }
+    }
+
+    .el-sub-menu__title span {
+      display: none;
+    }
+  }
+
+  .main-container {
+    margin-left: $sidebar-collapsed;
+    width: calc(100% - #{$sidebar-collapsed});
+  }
+}
+
+.main-container {
+  margin-left: $sidebar-width;
+  width: calc(100% - #{$sidebar-width});
+  min-height: 100vh;
+  transition: margin-left $transition-slow, width $transition-slow;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .sidebar-container {
+    transform: translateX(-100%);
+  }
+
+  .main-container {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .sidebar-mobile-open .sidebar-container {
+    transform: translateX(0);
+  }
+}

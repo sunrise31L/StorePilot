@@ -1,0 +1,26 @@
+# Claude Code 内部文件
+.claude/
+
+# Node.js
+**/node_modules/
+**/dist/
+**/.env
+**/.env.local
+
+# Maven
+**/target/
+.idea
+*.iml
+*.class
+
+# 测试文件
+*Test.java
+**/test/
+
+# 开发环境配置（含密码密钥，已用 application-dev_template.yml 替代）
+**/application-dev.yml
+
+# IDE
+.vscode/
+*.swp
+*.swo
