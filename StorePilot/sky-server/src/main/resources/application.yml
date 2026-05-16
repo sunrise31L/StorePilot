@@ -1,12 +1,10 @@
 # application.yml
 server:
-  port: 8080
+  port: 8082
 
 spring:
   profiles:
     active: dev
-  main:
-    allow-circular-references: true
   datasource:
     druid:
       driver-class-name: ${sky.datasource.driver-class-name}
