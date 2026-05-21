@@ -1,8 +1,8 @@
 <template>
   <div class="select-input">
-    <el-input v-model="modelVal" type="text" style="width:100%" placeholder="请选择口味" readonly @focus="mak = true" @blur="outSelect(false)" />
-    <div v-if="mak && dishFlavorsData.length" class="flavor-select">
-      <span v-for="(it, ind) in dishFlavorsData" :key="ind" class="items" @mousedown.prevent="checkOption(it, ind)">{{ it.name }}</span>
+    <el-input v-model="modelVal" type="text" style="width:100%" placeholder="请选择规格" readonly @focus="mak = true" @blur="outSelect(false)" />
+    <div v-if="mak && productSpecsData.length" class="flavor-select">
+      <span v-for="(it, ind) in productSpecsData" :key="ind" class="items" @mousedown.prevent="checkOption(it, ind)">{{ it.name }}</span>
     </div>
   </div>
 </template>
@@ -11,7 +11,7 @@
 import { ref, watch } from 'vue'
 
 const props = defineProps<{
-  dishFlavorsData: any[]
+  productSpecsData: any[]
   index: number
   value: string
 }>()

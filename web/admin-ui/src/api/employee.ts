@@ -3,9 +3,6 @@ import request from '@/utils/request'
 export const login = (data: any) =>
   request({ url: '/employee/login', method: 'post', data })
 
-export const userLogout = (params: any) =>
-  request({ url: '/employee/logout', method: 'post', params })
-
 export const getEmployeeList = (params: any) =>
   request({ url: '/employee/page', method: 'get', params })
 
@@ -23,3 +20,9 @@ export const queryEmployeeById = (id: string | (string | null)[]) =>
 
 export const editPassword = (data: any) =>
   request({ url: '/employee/editPassword', method: 'put', data })
+
+export const sendSmsCode = (data: { phone: string }) =>
+  request({ url: '/employee/sms/send', method: 'post', data })
+
+export const smsLogin = (data: { phone: string; code: string }) =>
+  request({ url: '/employee/sms/login', method: 'post', data })

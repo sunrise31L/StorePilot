@@ -1,20 +1,20 @@
 <template>
-  <div class="add-dish">
+  <div class="add-product">
     <div class="left-cont">
       <div v-show="!seachKey.trim()" class="tab-but">
-        <span v-for="(item, index) in dishType" :key="index" :class="{ act: index === keyInd }" @click="checkTypeHandle(index, item.id)">{{ item.name }}</span>
+        <span v-for="(item, index) in productCategoryType" :key="index" :class="{ act: index === keyInd }" @click="checkTypeHandle(index, item.id)">{{ item.name }}</span>
       </div>
       <div class="tab-list">
-        <div class="table" :class="{ borderNone: !dishList.length }">
-          <div v-if="dishList.length === 0" style="padding-left:10px">
+        <div class="table" :class="{ borderNone: !productList.length }">
+          <div v-if="productList.length === 0" style="padding-left:10px">
             <Empty />
           </div>
-          <el-checkbox-group v-if="dishList.length > 0" v-model="checkedList" @change="checkedListHandle">
-            <div v-for="(item, index) in dishList" :key="item.name + item.id" class="items">
+          <el-checkbox-group v-if="productList.length > 0" v-model="checkedList" @change="checkedListHandle">
+            <div v-for="(item, index) in productList" :key="item.name + item.id" class="items">
               <el-checkbox :key="index" :label="item.name">
                 <div class="item">
-                  <span style="flex:3;text-align:left">{{ item.dishName }}</span>
-                  <span>{{ item.status == 0 ? '停售' : '在售' }}</span>
+                  <span style="flex:3;text-align:left">{{ item.productName }}</span>
+                  <span>{{ item.status == 0 ? '下架' : '在售' }}</span>
                   <span>{{ Number(item.price).toFixed(2) }}</span>
                 </div>
               </el-checkbox>
@@ -24,10 +24,10 @@
       </div>
     </div>
     <div class="rit-cont">
-      <div class="tit">已选菜品({{ checkedListAll.length }})</div>
+      <div class="tit">已选商品({{ checkedListAll.length }})</div>
       <div class="items">
         <div v-for="(item, ind) in checkedListAll" :key="ind" class="item">
-          <span>{{ item.dishName || item.name }}</span>
+          <span>{{ item.productName || item.name }}</span>
           <span class="price">￥{{ Number(item.price).toFixed(2) }}</span>
           <span class="del" @click="delCheck(item.name)">✕</span>
         </div>
@@ -38,7 +38,7 @@
 
 <script setup lang="ts">
 import { ref, watch, onMounted } from 'vue'
-import { getCategoryList, queryDishList } from '@/api/dish'
+import { getCategoryList, queryProductList } from '@/api/product'
 import Empty from '@/components/Empty/index.vue'
 
 const props = defineProps({
@@ -47,16 +47,16 @@ const props = defineProps({
 })
 const emit = defineEmits(['checkList'])
 
-const dishType = ref<any[]>([])
-const dishList = ref<any[]>([])
-const allDishList = ref<any[]>([])
+const productCategoryType = ref<any[]>([])
+const productList = ref<any[]>([])
+const allProductList = ref<any[]>([])
 const keyInd = ref(0)
 const checkedList = ref<any[]>([])
 const checkedListAll = ref<any[]>([])
 const ids: Set<any> = new Set()
 
 watch(() => props.seachKey, (val) => {
-  if (val && val.trim()) getDishForName(val.trim())
+  if (val && val.trim()) getProductForName(val.trim())
 })
 
 async function init() {
@@ -64,47 +64,47 @@ async function init() {
   checkedListAll.value = [...props.checkList].reverse()
 }
 
-async function getDishType() {
+async function getProductCategoryType() {
   const res = await getCategoryList({ type: 1 })
   if (res.data.code === 1) {
-    dishType.value = res.data.data
-    getDishList(res.data.data[0].id)
+    productCategoryType.value = res.data.data
+    getProductList(res.data.data[0].id)
   }
 }
 
-async function getDishList(id: number) {
-  const res = await queryDishList({ categoryId: id })
+async function getProductList(id: number) {
+  const res = await queryProductList({ categoryId: id })
   if (res.data.code === 1) {
     const newArr = (res.data.data || []).map((n: any) => ({
       ...n,
-      dishId: n.id,
+      productId: n.id,
       copies: 1,
-      dishName: n.name,
+      productName: n.name,
     }))
-    dishList.value = newArr
+    productList.value = newArr
     if (!ids.has(id)) {
-      allDishList.value = [...allDishList.value, ...newArr]
+      allProductList.value = [...allProductList.value, ...newArr]
       ids.add(id)
     }
   }
 }
 
-async function getDishForName(name: string) {
-  const res = await queryDishList({ name })
+async function getProductForName(name: string) {
+  const res = await queryProductList({ name })
   if (res.data.code === 1) {
-    dishList.value = (res.data.data || []).map((n: any) => ({
+    productList.value = (res.data.data || []).map((n: any) => ({
       ...n,
-      dishId: n.id,
-      dishName: n.name,
+      productId: n.id,
+      productName: n.name,
     }))
   }
 }
 
-function checkTypeHandle(ind: number, id: number) { keyInd.value = ind; getDishList(id) }
+function checkTypeHandle(ind: number, id: number) { keyInd.value = ind; getProductList(id) }
 
 function checkedListHandle(value: string[]) {
   checkedListAll.value.reverse()
-  const list = allDishList.value.filter((item: any) => value.some((it: string) => item.name === it))
+  const list = allProductList.value.filter((item: any) => value.some((it: string) => item.name === it))
   const combined = [...checkedListAll.value, ...list]
   const seen: string[] = []
   checkedListAll.value = combined.filter((item: any) => {
@@ -127,15 +127,15 @@ function delCheck(name: string) {
   emit('checkList', checkedListAll.value)
 }
 
-onMounted(() => { init(); getDishType() })
+onMounted(() => { init(); getProductCategoryType() })
 </script>
 
 <style lang="scss">
-.add-dish .el-checkbox__label { width: 100%; }
-.add-dish .empty-box { margin-top: 50px; margin-bottom: 0; }
+.add-product .el-checkbox__label { width: 100%; }
+.add-product .empty-box { margin-top: 50px; margin-bottom: 0; }
 </style>
 <style lang="scss" scoped>
-.add-dish {
+.add-product {
   padding: 0 20px;
   display: flex;
   line-height: 40px;

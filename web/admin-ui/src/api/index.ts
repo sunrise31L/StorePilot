@@ -3,11 +3,11 @@ import request from '@/utils/request'
 export const getOrderData = () =>
   request({ url: '/workspace/overviewOrders', method: 'get' })
 
-export const getOverviewDishes = () =>
-  request({ url: '/workspace/overviewDishes', method: 'get' })
+export const getOverviewProducts = () =>
+  request({ url: '/workspace/overviewProducts', method: 'get' })
 
-export const getSetMealStatistics = () =>
-  request({ url: '/workspace/overviewSetmeals', method: 'get' })
+export const getComboStatistics = () =>
+  request({ url: '/workspace/overviewCombos', method: 'get' })
 
 export const getBusinessData = () =>
   request({ url: '/workspace/businessData', method: 'get' })

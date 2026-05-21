@@ -3,9 +3,6 @@ import request from '@/utils/request'
 export const getOrderDetailPage = (params: any) =>
   request({ url: '/order/conditionSearch', method: 'get', params })
 
-export const queryOrderDetailById = (params: any) =>
-  request({ url: `/order/details/${params.orderId}`, method: 'get' })
-
 export const deliveryOrder = (params: any) =>
   request({ url: `/order/delivery/${params.id}`, method: 'put' })
 

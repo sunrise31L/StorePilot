@@ -1,33 +1,33 @@
 <template>
   <div class="page-container">
     <div class="page-header">
-      <h2>{{ actionType === 'add' ? '添加菜品' : '修改菜品' }}</h2>
-      <p>设置菜品基本信息与口味</p>
+      <h2>{{ actionType === 'add' ? '添加商品' : '修改商品' }}</h2>
+      <p>设置商品基本信息与规格</p>
     </div>
     <el-card class="form-card">
       <el-form ref="ruleFormRef" :model="ruleForm" :rules="rules" label-width="150px">
-        <el-form-item label="菜品名称" prop="name">
-          <el-input v-model="ruleForm.name" placeholder="请填写菜品名称" maxlength="20" style="width:350px" />
+        <el-form-item label="商品名称" prop="name">
+          <el-input v-model="ruleForm.name" placeholder="请填写商品名称" maxlength="20" style="width:350px" />
         </el-form-item>
-        <el-form-item label="菜品分类" prop="categoryId">
-          <el-select v-model="ruleForm.categoryId" placeholder="请选择菜品分类" style="width:350px">
-            <el-option v-for="item in dishList" :key="item.id" :label="item.name" :value="item.id" />
+        <el-form-item label="商品分类" prop="categoryId">
+          <el-select v-model="ruleForm.categoryId" placeholder="请选择商品分类" style="width:350px">
+            <el-option v-for="item in productCategoryList" :key="item.id" :label="item.name" :value="item.id" />
           </el-select>
         </el-form-item>
-        <el-form-item label="菜品价格" prop="price">
-          <el-input v-model="ruleForm.price" placeholder="请设置菜品价格" style="width:350px" />
+        <el-form-item label="商品价格" prop="price">
+          <el-input v-model="ruleForm.price" placeholder="请设置商品价格" style="width:350px" />
         </el-form-item>
-        <el-form-item label="口味做法配置">
+        <el-form-item label="规格配置">
           <div class="flavor-box">
-            <span v-if="dishFlavors.length === 0" class="add-btn" @click="addFlavor">+ 添加口味</span>
-            <div v-if="dishFlavors.length > 0" class="flavor">
+            <span v-if="productSpecs.length === 0" class="add-btn" @click="addFlavor">+ 添加规格</span>
+            <div v-if="productSpecs.length > 0" class="flavor">
               <div class="title">
-                <span>口味名（3个字内）</span>
+                <span>规格名（3个字内）</span>
               </div>
               <div class="cont">
-                <div v-for="(item, index) in dishFlavors" :key="index" class="items">
+                <div v-for="(item, index) in productSpecs" :key="index" class="items">
                   <div class="it-tit">
-                    <SelectInput :dish-flavors-data="leftDishFlavors" :index="index" :value="item.name" @select="selectHandle" />
+                    <SelectInput :product-specs-data="leftProductSpecs" :index="index" :value="item.name" @select="selectHandle" />
                   </div>
                   <div class="lab-items">
                     <span v-for="(it, ind) in item.value" :key="ind">{{ it }}<i @click="delFlavorLabel(index, ind)">X</i></span>
@@ -35,15 +35,15 @@
                   <span class="del-flavor" @click="delFlavor(item.name)">删除</span>
                 </div>
               </div>
-              <div v-if="leftDishFlavors.length && dishFlavors.length < dishFlavorsData.length" class="add-btn" @click="addFlavor">添加口味</div>
+              <div v-if="leftProductSpecs.length && productSpecs.length < productSpecsData.length" class="add-btn" @click="addFlavor">添加规格</div>
             </div>
           </div>
         </el-form-item>
-        <el-form-item label="菜品图片" prop="image">
+        <el-form-item label="商品图片" prop="image">
           <ImgUpload :prop-image-url="imageUrl" @imageChange="imageChange" />
         </el-form-item>
-        <el-form-item label="菜品描述">
-          <el-input v-model="ruleForm.description" type="textarea" :rows="3" maxlength="200" placeholder="菜品描述，最长200字" style="width:600px" />
+        <el-form-item label="商品描述">
+          <el-input v-model="ruleForm.description" type="textarea" :rows="3" maxlength="200" placeholder="商品描述，最长200字" style="width:600px" />
         </el-form-item>
         <el-form-item>
           <el-button @click="$router.back()">取消</el-button>
@@ -59,7 +59,7 @@
 import { ref, reactive, watch, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { queryDishById, addDish, editDish, getCategoryList } from '@/api/dish'
+import { queryProductById, addProduct, editProduct, getCategoryList } from '@/api/product'
 import ImgUpload from '@/components/ImgUpload/index.vue'
 import SelectInput from './components/SelectInput.vue'
 
@@ -69,15 +69,15 @@ const route = useRoute()
 const ruleFormRef = ref()
 const actionType = ref('add')
 const imageUrl = ref('')
-const dishList = ref<any[]>([])
-const dishFlavorsData = ref<any[]>([
+const productCategoryList = ref<any[]>([])
+const productSpecsData = ref<any[]>([
   { name: '甜味', value: ['无糖', '少糖', '半糖', '多糖', '全糖'] },
   { name: '温度', value: ['热饮', '常温', '去冰', '少冰', '多冰'] },
   { name: '忌口', value: ['不要葱', '不要蒜', '不要香菜', '不要辣'] },
   { name: '辣度', value: ['不辣', '微辣', '中辣', '重辣'] },
 ])
-const dishFlavors = ref<any[]>([])
-const leftDishFlavors = ref<any[]>([])
+const productSpecs = ref<any[]>([])
+const leftProductSpecs = ref<any[]>([])
 
 const initForm = () => ({
   name: '',
@@ -89,27 +89,27 @@ const initForm = () => ({
 })
 const ruleForm = reactive<any>(initForm())
 
-function getLeftDishFlavors() {
-  leftDishFlavors.value = dishFlavorsData.value.filter(item =>
-    dishFlavors.value.findIndex((f: any) => f.name === item.name) === -1
+function getLeftProductSpecs() {
+  leftProductSpecs.value = productSpecsData.value.filter(item =>
+    productSpecs.value.findIndex((f: any) => f.name === item.name) === -1
   )
 }
 
-watch(dishFlavors, () => getLeftDishFlavors(), { deep: true })
+watch(productSpecs, () => getLeftProductSpecs(), { deep: true })
 
 const rules = {
   name: [
     { required: true, validator: (_r: any, v: string, cb: any) => {
-      if (!v) return cb(new Error('请输入菜品名称'))
-      if (!/^([A-Za-z0-9一-龥]){2,20}$/.test(v)) return cb(new Error('菜品名称输入不符，请输入2-20个字符'))
+      if (!v) return cb(new Error('请输入商品名称'))
+      if (!/^([A-Za-z0-9一-龥]){2,20}$/.test(v)) return cb(new Error('商品名称输入不符，请输入2-20个字符'))
       cb()
     }, trigger: 'blur' },
   ],
-  categoryId: [{ required: true, message: '请选择菜品分类', trigger: 'change' }],
-  image: [{ required: true, message: '菜品图片不能为空' }],
+  categoryId: [{ required: true, message: '请选择商品分类', trigger: 'change' }],
+  image: [{ required: true, message: '商品图片不能为空' }],
   price: [
     { required: true, validator: (_r: any, v: string, cb: any) => {
-      if (!/^([1-9]\d{0,5}|0)(\.\d{1,2})?$/.test(v) || Number(v) <= 0) return cb(new Error('菜品价格格式有误，请输入大于零且最多保留两位小数的金额'))
+      if (!/^([1-9]\d{0,5}|0)(\.\d{1,2})?$/.test(v) || Number(v) <= 0) return cb(new Error('商品价格格式有误，请输入大于零且最多保留两位小数的金额'))
       cb()
     }, trigger: 'blur' },
   ],
@@ -119,7 +119,7 @@ async function init() {
   const id = route.query.id as string
   if (id) {
     actionType.value = 'edit'
-    const res = await queryDishById(id)
+    const res = await queryProductById(id)
     if (res.data.code === 1) {
       const d = res.data.data
       ruleForm.name = d.name
@@ -130,33 +130,33 @@ async function init() {
       ruleForm.status = d.status === '1'
       ruleForm.id = d.id
       imageUrl.value = d.image
-      dishFlavors.value = (d.flavors || []).map((obj: any) => ({ ...obj, value: JSON.parse(obj.value) }))
-      getLeftDishFlavors()
+      productSpecs.value = (d.flavors || []).map((obj: any) => ({ ...obj, value: JSON.parse(obj.value) }))
+      getLeftProductSpecs()
     } else ElMessage.error(res.data.msg)
   }
 }
 
-async function getDishCategoryList() {
+async function getProductCategoryList() {
   const res = await getCategoryList({ type: 1 })
-  if (res.data.code === 1) dishList.value = res.data.data || []
+  if (res.data.code === 1) productCategoryList.value = res.data.data || []
 }
 
-function addFlavor() { dishFlavors.value.push({ name: '', value: [] }) }
+function addFlavor() { productSpecs.value.push({ name: '', value: [] }) }
 
 function delFlavor(name: string) {
-  const idx = dishFlavors.value.findIndex((item: any) => item.name === name)
-  if (idx > -1) dishFlavors.value.splice(idx, 1)
+  const idx = productSpecs.value.findIndex((item: any) => item.name === name)
+  if (idx > -1) productSpecs.value.splice(idx, 1)
 }
 
 function delFlavorLabel(index: number, ind: number) {
-  dishFlavors.value[index].value.splice(ind, 1)
+  productSpecs.value[index].value.splice(ind, 1)
 }
 
 function selectHandle(val: string, key: number) {
-  const arr = [...dishFlavors.value]
-  const idx = dishFlavorsData.value.findIndex(item => item.name === val)
-  arr[key] = JSON.parse(JSON.stringify(dishFlavorsData.value[idx]))
-  dishFlavors.value = arr
+  const arr = [...productSpecs.value]
+  const idx = productSpecsData.value.findIndex(item => item.name === val)
+  arr[key] = JSON.parse(JSON.stringify(productSpecsData.value[idx]))
+  productSpecs.value = arr
 }
 
 function imageChange(val: string) { ruleForm.image = val }
@@ -165,23 +165,23 @@ async function submitForm(continueAdd: boolean) {
   if (!ruleFormRef.value) return
   await ruleFormRef.value.validate(async (valid: boolean) => {
     if (!valid) return
-    if (!ruleForm.image) return ElMessage.error('菜品图片不能为空')
+    if (!ruleForm.image) return ElMessage.error('商品图片不能为空')
     const params: any = {
       ...ruleForm,
       status: actionType.value === 'add' ? 0 : (ruleForm.status ? 1 : 0),
-      flavors: dishFlavors.value.map((obj: any) => ({ ...obj, value: JSON.stringify(obj.value) })),
+      flavors: productSpecs.value.map((obj: any) => ({ ...obj, value: JSON.stringify(obj.value) })),
     }
-    delete params.dishFlavors
-    const fn = actionType.value === 'add' ? addDish : editDish
+    delete params.productSpecs
+    const fn = actionType.value === 'add' ? addProduct : editProduct
     if (actionType.value === 'add') delete params.id
     try {
       const res = await fn(params)
       if (res.data.code === 1) {
-        ElMessage.success(actionType.value === 'add' ? '菜品添加成功！' : '菜品修改成功！')
+        ElMessage.success(actionType.value === 'add' ? '商品添加成功！' : '商品修改成功！')
         if (!continueAdd) {
-          router.push({ path: '/dish' })
+          router.push({ path: '/product' })
         } else {
-          dishFlavors.value = []
+          productSpecs.value = []
           imageUrl.value = ''
           ruleFormRef.value.resetFields()
           Object.assign(ruleForm, initForm())
@@ -191,7 +191,7 @@ async function submitForm(continueAdd: boolean) {
   })
 }
 
-onMounted(() => { getDishCategoryList(); init() })
+onMounted(() => { getProductCategoryList(); init() })
 </script>
 
 <style lang="scss" scoped>

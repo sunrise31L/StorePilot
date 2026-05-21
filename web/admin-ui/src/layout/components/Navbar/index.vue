@@ -15,6 +15,13 @@
     </div>
 
     <div class="navbar-right">
+      <div class="ai-chat-trigger" title="AI 助手" @click="showAiChat = true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          <path d="M8 10h.01M12 10h.01M16 10h.01"/>
+        </svg>
+      </div>
+
       <el-badge :value="appStore.statusNumber" :hidden="!appStore.statusNumber" class="msg-badge">
         <el-icon :size="20" class="msg-icon">
           <Bell />
@@ -90,6 +97,9 @@
         <el-button type="primary" @click="changePassword">确认</el-button>
       </template>
     </el-dialog>
+
+    <!-- AI Chat Panel -->
+    <AiChat :visible="showAiChat" @close="showAiChat = false" />
   </div>
 </template>
 
@@ -100,9 +110,12 @@ import { useAppStore } from '@/stores/app'
 import { useUserStore } from '@/stores/user'
 import { getStatus, setStatus } from '@/api/users'
 import { editPassword } from '@/api/employee'
+import AiChat from '@/components/AiChat/index.vue'
 
 const appStore = useAppStore()
 const userStore = useUserStore()
+
+const showAiChat = ref(false)
 
 const sidebarOpened = computed(() => appStore.sidebarOpened)
 const userName = computed(() => userStore.userInfo?.name || userStore.userInfo?.userName)
@@ -160,7 +173,7 @@ function handleCommand(command: string) {
 }
 
 function initWebSocket() {
-  const socketUrl = `${import.meta.env.VITE_SOCKET_URL || 'ws://localhost:8080/ws/'}${Math.random().toString(36).substr(2)}`
+  const socketUrl = `${import.meta.env.VITE_SOCKET_URL || 'ws://localhost:8082/ws/'}${Math.random().toString(36).substr(2)}`
   try {
     websocket = new WebSocket(socketUrl)
     websocket.onmessage = (msg) => {
@@ -270,10 +283,26 @@ onUnmounted(() => {
   50% { opacity: 0.5; }
 }
 
+.ai-chat-trigger {
+  cursor: pointer;
+  padding: 8px;
+  border-radius: $radius-sm;
+  color: $color-text-secondary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all $transition-fast;
+
+  &:hover {
+    background: $color-bg-hover;
+    color: $color-primary;
+  }
+}
+
 .navbar-right {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 12px;
 }
 
 .msg-badge {
