@@ -9,9 +9,6 @@ import org.springframework.stereotype.Component;
 import java.time.LocalDate;
 import java.util.function.Function;
 
-/**
- * 查询营业额统计趋势
- */
 @Component
 @Slf4j
 @RequiredArgsConstructor

@@ -474,16 +474,21 @@ public class OrderServiceImpl implements OrderService {
      * @return
      */
     public OrderStatisticsVO statistics() {
+        Integer pendingPayment = orderMapper.getcountStatus(Orders.PENDING_PAYMENT);
         Integer toBeConfirmed = orderMapper.getcountStatus(Orders.TO_BE_CONFIRMED);
         Integer confirmed = orderMapper.getcountStatus(Orders.CONFIRMED);
         Integer deliveryInProgress = orderMapper.getcountStatus(Orders.DELIVERY_IN_PROGRESS);
+        Integer completed = orderMapper.getcountStatus(Orders.COMPLETED);
+        Integer cancelled = orderMapper.getcountStatus(Orders.CANCELLED);
 
-        //将查询到的数据封装给vo
-        OrderStatisticsVO orderStatisticsVO = new OrderStatisticsVO();
-        orderStatisticsVO.setToBeConfirmed(toBeConfirmed);
-        orderStatisticsVO.setConfirmed(confirmed);
-        orderStatisticsVO.setDeliveryInProgress(deliveryInProgress);
-        return orderStatisticsVO;
+        OrderStatisticsVO vo = new OrderStatisticsVO();
+        vo.setPendingPayment(pendingPayment);
+        vo.setToBeConfirmed(toBeConfirmed);
+        vo.setConfirmed(confirmed);
+        vo.setDeliveryInProgress(deliveryInProgress);
+        vo.setCompleted(completed);
+        vo.setCancelled(cancelled);
+        return vo;
     }
 
     /**

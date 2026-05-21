@@ -2,15 +2,15 @@ package com.sky.service.impl;
 
 import com.sky.constant.StatusConstant;
 import com.sky.entity.Orders;
-import com.sky.mapper.DishMapper;
+import com.sky.mapper.ProductMapper;
 import com.sky.mapper.OrderMapper;
-import com.sky.mapper.SetmealMapper;
+import com.sky.mapper.ComboMapper;
 import com.sky.mapper.UserMapper;
 import com.sky.service.WorkSpaceService;
 import com.sky.vo.BusinessDataVO;
-import com.sky.vo.DishOverViewVO;
+import com.sky.vo.ProductOverViewVO;
 import com.sky.vo.OrderOverViewVO;
-import com.sky.vo.SetmealOverViewVO;
+import com.sky.vo.ComboOverViewVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -31,9 +31,9 @@ public class WorkSpaceServiceImpl implements WorkSpaceService {
     @Autowired
     private UserMapper userMapper;
     @Autowired
-    private DishMapper dishMapper;
+    private ProductMapper productMapper;
     @Autowired
-    private SetmealMapper setmealMapper;
+    private ComboMapper comboMapper;
 
     /**
      * 根据时间段统计营业数据
@@ -127,38 +127,38 @@ public class WorkSpaceServiceImpl implements WorkSpaceService {
     }
 
     /**
-     * 查询菜品总览
+     * 查询商品总览
      *
      * @return
      */
-    public DishOverViewVO getDishOverView() {
+    public ProductOverViewVO getProductOverView() {
         Map map = new HashMap();
         map.put("status", StatusConstant.ENABLE);
-        Integer sold = dishMapper.countByMap(map);
+        Integer sold = productMapper.countByMap(map);
 
         map.put("status", StatusConstant.DISABLE);
-        Integer discontinued = dishMapper.countByMap(map);
+        Integer discontinued = productMapper.countByMap(map);
 
-        return DishOverViewVO.builder()
+        return ProductOverViewVO.builder()
                 .sold(sold)
                 .discontinued(discontinued)
                 .build();
     }
 
     /**
-     * 查询套餐总览
+     * 查询组合总览
      *
      * @return
      */
-    public SetmealOverViewVO getSetmealOverView() {
+    public ComboOverViewVO getComboOverView() {
         Map map = new HashMap();
         map.put("status", StatusConstant.ENABLE);
-        Integer sold = setmealMapper.countByMap(map);
+        Integer sold = comboMapper.countByMap(map);
 
         map.put("status", StatusConstant.DISABLE);
-        Integer discontinued = setmealMapper.countByMap(map);
+        Integer discontinued = comboMapper.countByMap(map);
 
-        return SetmealOverViewVO.builder()
+        return ComboOverViewVO.builder()
                 .sold(sold)
                 .discontinued(discontinued)
                 .build();

@@ -3,11 +3,11 @@ package com.sky.service.impl;
 import com.fasterxml.jackson.databind.ser.Serializers;
 import com.sky.context.BaseContext;
 import com.sky.dto.ShoppingCartDTO;
-import com.sky.entity.Dish;
-import com.sky.entity.Setmeal;
+import com.sky.entity.Product;
+import com.sky.entity.Combo;
 import com.sky.entity.ShoppingCart;
-import com.sky.mapper.DishMapper;
-import com.sky.mapper.SetmealMapper;
+import com.sky.mapper.ProductMapper;
+import com.sky.mapper.ComboMapper;
 import com.sky.mapper.ShoppingCartMapper;
 import com.sky.service.ShoppingCartService;
 import lombok.extern.slf4j.Slf4j;
@@ -23,9 +23,9 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
     @Autowired
     private ShoppingCartMapper shoppingCartMapper;
     @Autowired
-    private DishMapper dishMapper;
+    private ProductMapper productMapper;
     @Autowired
-    private SetmealMapper setmealMapper;
+    private ComboMapper comboMapper;
 
     /**
      * 添加购物车
@@ -47,21 +47,21 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
         }
         else {
             //如果不存在，插入数据。数量就是1
-            //判断当前添加到购物车的是菜品还是套餐
-            Long dishId = shoppingCartDTO.getDishId();
-            if(dishId != null){
-                //添加到购物车的是菜品
-                Dish dish = dishMapper.getById(dishId);
-                shoppingCart.setName(dish.getName());
-                shoppingCart.setImage(dish.getImage());
-                shoppingCart.setAmount(dish.getPrice());
+            //判断当前添加到购物车的是商品还是组合
+            Long productId = shoppingCartDTO.getProductId();
+            if(productId != null){
+                //添加到购物车的是商品
+                Product product = productMapper.getById(productId);
+                shoppingCart.setName(product.getName());
+                shoppingCart.setImage(product.getImage());
+                shoppingCart.setAmount(product.getPrice());
             }
             else{
-                //添加到购物车的是套餐
-                Setmeal setmeal = setmealMapper.getById(shoppingCartDTO.getSetmealId());
-                shoppingCart.setName(setmeal.getName());
-                shoppingCart.setImage(setmeal.getImage());
-                shoppingCart.setAmount(setmeal.getPrice());
+                //添加到购物车的是组合
+                Combo combo = comboMapper.getById(shoppingCartDTO.getComboId());
+                shoppingCart.setName(combo.getName());
+                shoppingCart.setImage(combo.getImage());
+                shoppingCart.setAmount(combo.getPrice());
             }
             shoppingCart.setNumber(1);
             shoppingCart.setCreateTime(LocalDateTime.now());

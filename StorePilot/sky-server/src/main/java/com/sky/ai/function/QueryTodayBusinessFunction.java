@@ -11,9 +11,6 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.function.Function;
 
-/**
- * 查询今日营业数据
- */
 @Component
 @Slf4j
 @RequiredArgsConstructor

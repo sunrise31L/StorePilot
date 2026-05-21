@@ -28,14 +28,14 @@ public class ShoppingCart implements Serializable {
     //用户id
     private Long userId;
 
-    //菜品id
-    private Long dishId;
+    //商品id
+    private Long productId;
 
-    //套餐id
-    private Long setmealId;
+    //组合id
+    private Long comboId;
 
-    //口味
-    private String dishFlavor;
+    //规格
+    private String productSpec;
 
     //数量
     private Integer number;

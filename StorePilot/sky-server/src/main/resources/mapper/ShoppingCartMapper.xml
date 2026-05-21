@@ -4,9 +4,9 @@
 <mapper namespace="com.sky.mapper.ShoppingCartMapper">
     <insert id="insertBatch" parameterType="list">
         insert into shopping_cart
-        (name, image, user_id, dish_id, setmeal_id, dish_flavor, number, amount, create_time)
+        (name, image, user_id, product_id, combo_id, product_spec, number, amount, create_time)
         values <foreach collection="shoppingCartList" item="sc" separator=",">
-                  (#{sc.name},#{sc.image},#{sc.userId},#{sc.dishId},#{sc.setmealId},#{sc.dishFlavor},#{sc.number},#{sc.amount},#{sc.createTime})
+                  (#{sc.name},#{sc.image},#{sc.userId},#{sc.productId},#{sc.comboId},#{sc.productSpec},#{sc.number},#{sc.amount},#{sc.createTime})
                </foreach>
     </insert>
 
@@ -16,14 +16,14 @@
             <if test="userId != null">
              and user_id = #{userId}
             </if>
-            <if test="dishId != null">
-             and dish_id = #{dishId}
+            <if test="productId != null">
+             and product_id = #{productId}
             </if>
-            <if test="setmealId != null">
-             and setmeal_id = #{setmealId}
+            <if test="comboId != null">
+             and combo_id = #{comboId}
             </if>
-            <if test="dishFlavor != null">
-             and dish_flavor = #{dishFlavor}
+            <if test="productSpec != null">
+             and product_spec = #{productSpec}
             </if>
         </where>
         order by create_time desc

@@ -1,6 +1,5 @@
 package com.sky.ai.function;
 
-import com.sky.dto.GoodsSalesDTO;
 import com.sky.service.ReportService;
 import com.sky.vo.SalesTop10ReportVO;
 import lombok.RequiredArgsConstructor;
@@ -10,9 +9,6 @@ import org.springframework.stereotype.Component;
 import java.time.LocalDate;
 import java.util.function.Function;
 
-/**
- * 查询销量排名TOP10
- */
 @Component
 @Slf4j
 @RequiredArgsConstructor

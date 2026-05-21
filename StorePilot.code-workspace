@@ -1,0 +1,14 @@
+{
+  "folders": [
+    {
+      "name": "StorePilot (Full)",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "git.decorations.enabled": true,
+    "scm.decorations.enabled": true,
+    "explorer.decorations.colors": true,
+    "explorer.decorations.badges": true
+  }
+}

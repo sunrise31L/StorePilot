@@ -1,9 +1,9 @@
 package com.sky.service;
 
 import com.sky.vo.BusinessDataVO;
-import com.sky.vo.DishOverViewVO;
+import com.sky.vo.ProductOverViewVO;
 import com.sky.vo.OrderOverViewVO;
-import com.sky.vo.SetmealOverViewVO;
+import com.sky.vo.ComboOverViewVO;
 
 import java.time.LocalDateTime;
 
@@ -23,14 +23,14 @@ public interface WorkSpaceService {
     OrderOverViewVO getOrderOverView();
 
     /**
-     * 查询菜品总览
+     * 查询商品总览
      * @return
      */
-    DishOverViewVO getDishOverView();
+    ProductOverViewVO getProductOverView();
 
     /**
-     * 查询套餐总览
+     * 查询组合总览
      * @return
      */
-    SetmealOverViewVO getSetmealOverView();
+    ComboOverViewVO getComboOverView();
 }

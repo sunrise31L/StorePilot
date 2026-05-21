@@ -19,28 +19,29 @@ public class AgentChatController {
 
     private final ChatClient chatClient;
 
-    /**
-     * 流式对话（SSE）
-     */
     @PostMapping(value = "/chat/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     public Flux<String> chatStream(@RequestBody List<ChatMessage> messages) {
         StringBuilder prompt = new StringBuilder();
         for (ChatMessage msg : messages) {
             prompt.append(msg.getRole()).append(": ").append(msg.getContent()).append("\n");
         }
-        return chatClient.prompt(prompt.toString()).stream().content();
+        log.info("AI stream chat: {}", messages.get(messages.size() - 1).getContent());
+        return chatClient.prompt(prompt.toString())
+                .stream()
+                .content()
+                .map(chunk -> chunk.replaceAll("(?m)^data:\\s*", ""));
     }
 
-    /**
-     * 普通对话
-     */
     @PostMapping("/chat")
     public Result<String> chat(@RequestBody List<ChatMessage> messages) {
         StringBuilder prompt = new StringBuilder();
         for (ChatMessage msg : messages) {
             prompt.append(msg.getRole()).append(": ").append(msg.getContent()).append("\n");
         }
-        String reply = chatClient.prompt(prompt.toString()).call().content();
+        log.info("AI chat: {}", messages.get(messages.size() - 1).getContent());
+        String reply = chatClient.prompt(prompt.toString())
+                .call()
+                .content();
         return Result.success(reply);
     }
 }
